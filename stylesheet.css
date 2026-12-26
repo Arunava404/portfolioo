@@ -836,8 +836,9 @@ stroke-linecap: round;
 }
 .top{
     position: fixed;
-    bottom:2.1rem;
-    right:2,1rem;
+    bottom: 2.1rem;
+    right: 2.1rem;
+    z-index: 99;
 }
 .top i{
     color: #000;
@@ -846,22 +847,472 @@ stroke-linecap: round;
     padding: 10px;
     border-radius: 0.5rem;
 }
-/* General Styles for Smaller Devices */
-@media (max-width: 768px) {
+
+/* =========================================================
+   Responsive Layout & Media Queries (All Mobile & Desktop)
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+}
+
+section {
+    width: 100%;
+}
+
+section > .services,
+section > #portfolio,
+.main-text,
+.last-text {
+    width: 100%;
+}
+
+.header {
+    padding: 18px 8%;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    font-size: 20px;
+    margin-left: 28px;
+}
+
+.home {
+    min-height: 100vh;
+    height: auto;
+    padding: 100px 8% 40px;
+}
+
+.about {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 8%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.about-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-img img {
+    padding-bottom: 0;
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 8%;
+}
+
+.services-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+/* Skills section: side-by-side centered on desktop without fixed overflow */
+#skills,
+#skills + .container1 {
+    box-sizing: border-box;
+}
+
+.container1 {
+    width: calc(50% - 1rem);
+    max-width: 600px;
+    height: auto;
+    min-height: 440px;
+    padding: 40px 35px;
+    margin-left: 0;
+}
+
+section:has(> #skills) {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 20px 6% 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.technical-bars .bar {
+    margin: 26px 0;
+}
+
+.technical-bars .bar:first-child {
+    margin-top: 0;
+}
+
+.technical-bars .bar:last-child {
+    margin-bottom: 0;
+}
+
+.radial-bars {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+    justify-items: center;
+    align-items: start;
+}
+
+.radial-bars .radial-bar {
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    margin: 0;
+    right: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.radial-bars .radial-bar svg {
+    position: static;
+    transform: rotate(-90deg);
+    width: 140px;
+    height: 140px;
+    display: block;
+}
+
+.radial-bar .percentage {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+    text-align: center;
+}
+
+.radial-bar .text {
+    position: static;
+    transform: none;
+    width: 100%;
+    left: auto;
+    bottom: auto;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.main-text {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding: 50px 8% 40px;
+}
+
+.main-text h2 {
+    text-align: center;
+    padding: 0 0 2.5rem;
+}
+
+.portfolio-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.row img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.contact {
+    width: 100%;
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding: 60px 8%;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+        "text form"
+        "icons form";
+    align-items: start;
+    gap: 1.5rem 3rem;
+}
+
+.contact-text {
+    grid-area: text;
+}
+
+.contact-icons {
+    grid-area: icons;
+    align-self: start;
+}
+
+.contact-form {
+    grid-area: form;
+}
+
+.contact-text h2 {
+    text-align: left;
+}
+
+.contact-form form input,
+.contact-form form textarea {
+    width: 100%;
+}
+
+.last-text p {
+    margin-top: 40px;
+    padding: 22px 5%;
+}
+
+/* Large Desktop / Ultrawide (1440px and above) */
+@media (min-width: 1440px) {
     .header {
-        padding: 15px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .navbar a {
-        font-size: 12px;
-        margin-left: 20px;
+        padding: 20px 10%;
     }
 
-    
+    .navbar a {
+        font-size: 22px;
+        margin-left: 32px;
+    }
 
     .home {
-        padding: 50px 5% 0;
+        padding: 110px 10% 40px;
+    }
+
+    .home-conten h1 {
+        font-size: 60px;
+    }
+}
+
+/* Laptop / Small Desktop (1200px and below) */
+@media (max-width: 1200px) {
+    .header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar a {
+        font-size: 17px;
+        margin-left: 22px;
+    }
+
+    .home {
+        padding: 96px 5% 40px;
+    }
+
+    .home-conten h1 {
+        font-size: 48px;
+    }
+
+    .home-conten h3 {
+        font-size: 28px;
+    }
+
+    .about {
+        padding: 70px 5%;
+        gap: 2.5rem;
+    }
+
+    .about-text h2,
+    .sub-title,
+    .main-text h2,
+    .contact-text h2 {
+        font-size: 48px;
+    }
+
+    .container {
+        padding: 50px 5%;
+    }
+
+    section:has(> #skills) {
+        padding: 20px 4% 30px;
+        gap: 1.5rem;
+    }
+
+    .container1 {
+        width: calc(50% - 0.75rem);
+        padding: 35px 24px;
+    }
+
+    .main-text {
+        padding: 50px 5% 30px;
+    }
+
+    .contact {
+        padding: 50px 5%;
+        gap: 2.5rem;
+    }
+}
+
+/* Tablet Landscape / Small Laptop (992px and below) */
+@media (max-width: 992px) {
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    .header {
+        padding: 14px 4%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navbar a {
+        font-size: 15px;
+        margin-left: 16px;
+    }
+
+    .home-conten h1 {
+        font-size: 42px;
+    }
+
+    .home-conten h3 {
+        font-size: 25px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 6%;
+        gap: 2rem;
+    }
+
+    .about-img img {
+        max-width: 380px;
+    }
+
+    .about-text h2,
+    .sub-title,
+    .main-text h2,
+    .contact-text h2 {
+        font-size: 42px;
+    }
+
+    .about-text h4 {
+        font-size: 24px;
+        margin: 12px 0 20px;
+    }
+
+    .about-text p {
+        font-size: 17px;
+        margin-bottom: 2rem;
+    }
+
+    .services-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .services-list div {
+        padding: 32px 24px;
+    }
+
+    section:has(> #skills) {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 6% 30px;
+    }
+
+    .container1 {
+        width: 100%;
+        max-width: 640px;
+        min-height: auto;
+        padding: 32px 24px;
+    }
+
+    .portfolio-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "text"
+            "icons"
+            "form";
+        gap: 2rem;
+        padding: 50px 6%;
+        margin-top: 30px;
+    }
+
+    .contact-text,
+    .contact-text h2 {
+        text-align: center;
+    }
+
+    .contact-text li {
+        list-style: none;
+    }
+
+    .contact-icons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .contact-icons i {
+        margin: 12px 4px;
+    }
+}
+
+/* Tablet Portrait / Large Mobile (768px and below) */
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 112px;
+    }
+
+    .header {
+        padding: 12px 4%;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 8px 16px;
+        width: 100%;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        margin-left: 0;
+    }
+
+    .home {
+        padding: 120px 5% 48px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .home-conten {
+        max-width: 100%;
     }
 
     .home-conten h1 {
@@ -869,144 +1320,297 @@ stroke-linecap: round;
     }
 
     .home-conten h3 {
-        font-size: 24px;
+        font-size: 22px;
     }
 
-    .about {
-        grid-template-columns: 1fr;
-        padding: 0 20px;
+    .home-sci {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 22px 0;
+    }
+
+    .home-sci a {
+        margin: 0;
     }
 
     .services-list {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .contact {
-        grid-template-columns: 1fr;
-        padding: 0 20px;
+    .heading1 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .bar {
+        font-size: 18px;
+    }
+
+    .technical-bars .bar {
+        margin: 22px 0;
+    }
+
+    .technical-bars .bar .info span {
+        font-size: 14px;
+    }
+
+    .technical-bars .bar .progress-line {
+        height: 7px;
+    }
+
+    .bar i {
+        font-size: 22px;
     }
 
     .portfolio-content {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .main-text h2 {
-        font-size: 32px;
+    .layer {
+        padding: 0 24px;
     }
 
-    .contact-text h2 {
-        font-size: 40px;
+    .layer p {
+        font-size: 13px;
+        line-height: 1.5;
     }
 
-    .contact-form form input, 
+    .main-text {
+        margin-top: 30px;
+        padding: 40px 5% 30px;
+    }
+
+    .sub-title,
+    .main-text h2,
+    .contact-text h2,
+    .about-text h2 {
+        font-size: 36px;
+    }
+
+    .contact {
+        padding: 40px 5%;
+    }
+
+    .contact-form form input,
     .contact-form form textarea {
         width: 100%;
     }
 
     .contact-form form .send {
         width: 100%;
-        padding: 12px;
+        padding: 13px 20px;
+    }
+
+    .top {
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .top i {
+        font-size: 18px;
+        padding: 8px;
     }
 }
 
-/* Styles for Very Small Devices (Mobile Phones) */
-@media (max-width: 355px) {
-   
+/* Standard Mobile Phones (576px and below) */
+@media (max-width: 576px) {
+    html {
+        scroll-padding-top: 105px;
+    }
+
+    .header {
+        padding: 10px 3%;
+        gap: 8px;
+    }
+
+    .navbar {
+        gap: 6px 12px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .home {
+        padding: 112px 5% 40px;
+    }
+
     .home-conten h1 {
-        font-size: 28px;
+        font-size: 30px;
+        line-height: 1.2;
     }
 
     .home-conten h3 {
-        font-size: 20px;
-    }
-
-    .about-text h2 {
-        font-size: 36px;
-    }
-
-    .about-text h4 {
-        font-size: 24px;
+        font-size: 19px;
     }
 
     .btn-box {
-        padding: 10px 15px;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .about {
+        padding: 45px 5%;
+    }
+
+    .about-img img {
+        max-width: 280px;
+    }
+
+    .about-text h2,
+    .sub-title,
+    .main-text h2,
+    .contact-text h2 {
+        font-size: 32px;
+    }
+
+    .about-text h4 {
+        font-size: 20px;
+    }
+
+    .about-text p,
+    .contact-text p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .container {
+        padding: 40px 5%;
+    }
+
+    .services-list div {
+        padding: 24px 18px;
+    }
+
+    .services-list div i {
+        font-size: 38px;
+        margin-bottom: 18px;
+    }
+
+    .services-list div h2 {
+        font-size: 22px;
+    }
+
+    .container1 {
+        padding: 24px 16px;
+    }
+
+    .radial-bars {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 10px;
+    }
+
+    .radial-bars .radial-bar svg {
+        width: 120px;
+        height: 120px;
+    }
+
+    .radial-bar .percentage {
+        top: 60px;
+        font-size: 15px;
+    }
+
+    .radial-bar .text {
+        font-size: 13px;
     }
 
     .contact-text h4 {
         font-size: 18px;
     }
 
+    .contact-list li {
+        font-size: 14px;
+        word-break: break-word;
+    }
+
     .contact-list i {
         font-size: 18px;
     }
-    
-}
-@media (max-width: 768px) {
-    .about-img img {
-        max-width: 100%; /* Make the image responsive */
-        height: auto; /* Maintain aspect ratio */
-        padding-bottom: 10%; /* Adjust padding for better spacing */
+
+    .contact-form textarea {
+        height: 160px;
     }
 
-    .about {
-        flex-direction: column; /* Stack the image and text vertically */
-        align-items: center; /* Center align the content */
-        gap: 1rem; /* Adjust gap for better spacing */
-        padding: 20px; /* Add padding for mobile */
-    }
-}
-/*------my media quary-----*/
-@media (max-width: 768px) {
-    .container1 {
-        padding: 20px; /* Adjust padding */
-    }
-
-    .technical-bars {
-        flex-direction: column; /* Stack bars vertically */
-    }
-
-    .bar {
-        margin-bottom: 15px; /* Add space between bars */
-    }
-
-    .info {
-        font-size: 14px; /* Adjust font size for better readability */
-    }
-
-    .progress-line {
-        height: 10px; /* Make progress lines taller */
-    }
-
-    /* Optionally adjust icon sizes */
-    .bar i {
-        font-size: 24px; /* Change icon size */
-    }
-   
-
-.radial-bars {
-    display: flex;
-    flex-direction: start; /* Stack radial bars vertically */
-    align-items: left;
-    /* Center align items */
-}
-.radial-bar {
-    margin: 1px 0;
-    right: 30%; /* Add spacing between radial bars */
-}
-.radial-bar .percentage{
-    left: 89%;
-}
-.radial-bar .text{
-    left: 143%;
-}
-
-}
-@media (max-width: 768px) {
-    home {
-        background-image: url('img.png'); /* Optional: use a different image for smaller screens */
-        background-size: contain; /* Adjust the size for smaller screens if needed */
+    .last-text p {
+        font-size: 14px;
+        padding: 18px 4%;
     }
 }
 
+/* Very Small Mobile Phones (380px and below, e.g., iPhone SE / 320px) */
+@media (max-width: 380px) {
+    .logo {
+        font-size: 18px;
+    }
 
-/* Media query for iPhone SE */
+    .navbar {
+        gap: 6px 10px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+    }
+
+    .home {
+        padding: 115px 4% 36px;
+    }
+
+    .home-conten h1 {
+        font-size: 26px;
+    }
+
+    .home-conten h3 {
+        font-size: 17px;
+    }
+
+    .home-sci a {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .about-text h2,
+    .sub-title,
+    .main-text h2,
+    .contact-text h2 {
+        font-size: 28px;
+    }
+
+    .radial-bars {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .radial-bars .radial-bar svg {
+        width: 125px;
+        height: 125px;
+    }
+
+    .radial-bar .percentage {
+        top: 62.5px;
+    }
+
+    .layer {
+        padding: 0 14px;
+    }
+
+    .layer h5 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .layer p {
+        font-size: 12px;
+    }
+
+    .layer i {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+        margin-top: 12px;
+    }
+}
